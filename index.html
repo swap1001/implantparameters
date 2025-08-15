@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Implant System Description</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h2 { margin-bottom: 15px; }
+    .spec-group, .diameter-group, .length-group { 
+      margin-top: 10px; 
+      padding: 10px; 
+      border: 1px solid #ccc; 
+      border-radius: 5px; 
+      background: #f9f9f9;
+      position: relative;
+    }
+    .diameter-group { background: #f0f8ff; }
+    .length-group { background: #fff8dc; }
+    .label-bold { font-weight: bold; }
+    .fields-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+    input { width: 100%; padding: 4px; box-sizing: border-box; }
+    button { margin-top: 8px; padding: 6px 10px; cursor: pointer; }
+    .delete-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #ff4d4d;
+      color: white;
+      border: none;
+      border-radius: 3px;
+      padding: 4px 6px;
+      cursor: pointer;
+      font-size: 0.8em;
+    }
+  </style>
+</head>
+<body>
+
+<h2>🦷 Implant System Description</h2>
+
+<div id="specsContainer"></div>
+<button onclick="addSpec()">➕ Add Implant System</button>
+
+<script>
+let specCount = 0;
+
+function addSpec() {
+  specCount++;
+  const container = document.getElementById('specsContainer');
+
+  const specDiv = document.createElement('div');
+  specDiv.className = 'spec-group';
+  specDiv.innerHTML = `
+    <button class="delete-btn" onclick="this.parentElement.remove()">🗑 Delete Spec</button>
+    <label class="label-bold">Implant Spec ${specCount} Name:</label>
+    <input type="text" name="spec_${specCount}_name" placeholder="Enter implant spec name e.g Fantastic® System/Best Implant™">
+    <div id="diametersContainer_${specCount}"></div>
+    <button type="button" onclick="addDiameter(${specCount})">➕ Add Diameter</button>
+  `;
+
+  container.appendChild(specDiv);
+}
+
+function addDiameter(specIndex) {
+  const container = document.getElementById(`diametersContainer_${specIndex}`);
+  const diameterCount = container.querySelectorAll('.diameter-group').length + 1;
+
+  const diameterDiv = document.createElement('div');
+  diameterDiv.className = 'diameter-group';
+  diameterDiv.innerHTML = `
+    <button class="delete-btn" onclick="this.parentElement.remove()">🗑 Delete Diameter</button>
+    <label class="label-bold">Diameter ${diameterCount} Details:</label>
+    <div class="fields-grid">
+      <div><label>Body Diameter</label><input type="text" name="spec_${specIndex}_diameter_${diameterCount}_body" placeholder="3"></div>
+      <div><label>Platform Diameter</label><input type="text" name="spec_${specIndex}_diameter_${diameterCount}_platform" placeholder="3.3"></div>
+      <div><label>Connection Platform</label><input type="text" name="spec_${specIndex}_diameter_${diameterCount}_connection" placeholder="NP (narrow platform)"></div>
+      <div><label>Bone Level Distance to Reference Point</label><input type="text" name="spec_${specIndex}_diameter_${diameterCount}_bonelevel" placeholder="0/0.65"></div>
+      <div><label>Reference Colour</label><input type="text" name="spec_${specIndex}_diameter_${diameterCount}_colour" placeholder="71,58,109"></div>
+      <div><label>Rotation Marker</label><input type="text" name="spec_${specIndex}_diameter_${diameterCount}_rotation" placeholder="x(face)/no"></div>
+      <div><label>FDA Cleared 510(k) Number</label><input type="text" name="spec_${specIndex}_diameter_${diameterCount}_fda" placeholder="K012345/not FDA approved"></div>
+    </div>
+    <br>
+    <label class="label-bold">Implant Lengths:</label>
+    <div id="lengthsContainer_${specIndex}_${diameterCount}"></div>
+    <button type="button" onclick="addLength(${specIndex}, ${diameterCount})">➕ Add Implant Length</button>
+  `;
+
+  container.appendChild(diameterDiv);
+}
+
+function addLength(specIndex, diameterIndex) {
+  const container = document.getElementById(`lengthsContainer_${specIndex}_${diameterIndex}`);
+  const lengthCount = container.querySelectorAll('.length-group').length + 1;
+
+  const lengthDiv = document.createElement('div');
+  lengthDiv.className = 'length-group';
+  lengthDiv.innerHTML = `
+    <button class="delete-btn" onclick="this.parentElement.remove()">🗑 Delete Length</button>
+    <div class="fields-grid">
+      <div><label>Article Number</label><input type="text" name="spec_${specIndex}_diameter_${diameterIndex}_length_${lengthCount}_article" placeholder="0030.080/0035.115"></div>
+      <div><label>Implant (Catalog) Length</label><input type="text" name="spec_${specIndex}_diameter_${diameterIndex}_length_${lengthCount}_catalog" placeholder="8"></div>
+      <div><label>Real Length</label><input type="text" name="spec_${specIndex}_diameter_${diameterIndex}_length_${lengthCount}_real" placeholder="8.17"></div>
+      <div><label>Intra-Osseous Length</label><input type="text" name="spec_${specIndex}_diameter_${diameterIndex}_length_${lengthCount}_intraosseous" placeholder="8.17"></div>
+      <div><label>Model File</label><input type="text" name="spec_${specIndex}_diameter_${diameterIndex}_length_${lengthCount}_modelfile" placeholder="ExampleImplant308.stl"></div>
+    </div>
+  `;
+
+  container.appendChild(lengthDiv);
+}
+
+// Create first spec by default
+window.onload = () => {
+  addSpec();
+};
+</script>
+
+</body>
+</html>
